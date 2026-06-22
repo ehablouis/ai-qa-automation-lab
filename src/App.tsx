@@ -25,16 +25,43 @@ function App() {
   ]
 
   const recentActivities = [
+    'Dashboard Page Skeleton implemented',
     'Login Page Skeleton implemented',
     'Local verification script added',
-    'README aligned with portfolio scope',
+  ]
+
+  const products = [
+    {
+      name: 'QA Starter Kit',
+      category: 'Testing Tools',
+      status: 'Active',
+      owner: 'QA Team',
+      lastChecked: 'Today',
+    },
+    {
+      name: 'Bug Replay Console',
+      category: 'Debugging',
+      status: 'Draft',
+      owner: 'SDET Lab',
+      lastChecked: 'Yesterday',
+    },
+    {
+      name: 'Report Builder',
+      category: 'Reporting',
+      status: 'Review',
+      owner: 'Automation',
+      lastChecked: '2 days ago',
+    },
+    {
+      name: 'Risk Matrix',
+      category: 'Test Strategy',
+      status: 'Active',
+      owner: 'QA Team',
+      lastChecked: 'Last week',
+    },
   ]
 
   const plannedSections = [
-    {
-      title: 'Products',
-      description: 'Practice table filtering, search behavior, and product status checks.',
-    },
     {
       title: 'Test Reports',
       description: 'Prepare the area for future automation reporting and quality signals.',
@@ -123,6 +150,47 @@ function App() {
               <li key={activity}>{activity}</li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="products-section" aria-labelledby="products-title">
+        <div className="section-header">
+          <p className="section-label">Products</p>
+          <h2 id="products-title">Products Table Skeleton</h2>
+          <p>
+            A static product table prepared for future search, filter, and status
+            assertion scenarios.
+          </p>
+        </div>
+
+        <div className="table-wrapper">
+          <table>
+            <caption>Static product list for QA practice scenarios</caption>
+            <thead>
+              <tr>
+                <th scope="col">Product name</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Last checked</th>
+              </tr>
+            </thead>
+            <tbody>
+              {products.map((product) => (
+                <tr key={product.name}>
+                  <th scope="row">{product.name}</th>
+                  <td>{product.category}</td>
+                  <td>
+                    <span className={`status-badge status-${product.status.toLowerCase()}`}>
+                      {product.status}
+                    </span>
+                  </td>
+                  <td>{product.owner}</td>
+                  <td>{product.lastChecked}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

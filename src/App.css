@@ -35,12 +35,14 @@
 }
 
 .login-section,
-.dashboard-section {
+.dashboard-section,
+.products-section {
   margin-bottom: 32px;
 }
 
 .login-card,
-.dashboard-section {
+.dashboard-section,
+.products-section {
   border: 1px solid #dbeafe;
   border-radius: 24px;
   background: #ffffff;
@@ -127,7 +129,8 @@
   background: #eff6ff;
 }
 
-.dashboard-section {
+.dashboard-section,
+.products-section {
   padding: 32px;
 }
 
@@ -190,9 +193,69 @@
   line-height: 1.8;
 }
 
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+caption {
+  margin-bottom: 16px;
+  color: #64748b;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #334155;
+  text-align: left;
+  vertical-align: middle;
+}
+
+thead th {
+  color: #111827;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  background: #f8fafc;
+}
+
+tbody th {
+  color: #111827;
+  font-weight: 800;
+}
+
+.status-badge {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.status-active {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.status-draft {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status-review {
+  color: #1e40af;
+  background: #dbeafe;
+}
+
 .section-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 20px;
 }
 
@@ -219,8 +282,7 @@
 
 @media (max-width: 900px) {
   .login-card,
-  .metric-grid,
-  .section-grid {
+  .metric-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -232,7 +294,8 @@
   }
 
   .login-card,
-  .dashboard-section {
+  .dashboard-section,
+  .products-section {
     padding: 24px;
   }
 }
