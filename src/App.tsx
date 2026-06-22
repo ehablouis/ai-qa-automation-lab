@@ -1,11 +1,36 @@
 import './App.css'
 
 function App() {
-  const plannedSections = [
+  const dashboardMetrics = [
     {
-      title: 'Dashboard',
-      description: 'Review key QA indicators and application status summaries.',
+      label: 'Quality Score',
+      value: '92%',
+      description: 'Static quality indicator for future reporting scenarios.',
     },
+    {
+      label: 'Automated Checks',
+      value: '12',
+      description: 'Placeholder for later UI and API automation checks.',
+    },
+    {
+      label: 'Open Risks',
+      value: '3',
+      description: 'Example risk count for future test strategy exercises.',
+    },
+    {
+      label: 'Last Build',
+      value: 'Passing',
+      description: 'Static build status prepared for CI/CD integration later.',
+    },
+  ]
+
+  const recentActivities = [
+    'Login Page Skeleton implemented',
+    'Local verification script added',
+    'README aligned with portfolio scope',
+  ]
+
+  const plannedSections = [
     {
       title: 'Products',
       description: 'Practice table filtering, search behavior, and product status checks.',
@@ -68,6 +93,36 @@ function App() {
             Demo credentials: <strong>qa@example.com</strong> /{' '}
             <strong>demo123</strong>
           </p>
+        </div>
+      </section>
+
+      <section className="dashboard-section" aria-labelledby="dashboard-title">
+        <div className="section-header">
+          <p className="section-label">Dashboard</p>
+          <h2 id="dashboard-title">Dashboard Overview</h2>
+          <p>
+            Static quality indicators for practicing dashboard-oriented QA review
+            and future automation checks.
+          </p>
+        </div>
+
+        <div className="metric-grid" aria-label="Quality dashboard metrics">
+          {dashboardMetrics.map((metric) => (
+            <article className="metric-card" key={metric.label}>
+              <p className="metric-label">{metric.label}</p>
+              <p className="metric-value">{metric.value}</p>
+              <p className="metric-description">{metric.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="activity-panel">
+          <h3>Recent Activity</h3>
+          <ul>
+            {recentActivities.map((activity) => (
+              <li key={activity}>{activity}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
