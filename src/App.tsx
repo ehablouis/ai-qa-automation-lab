@@ -1,72 +1,93 @@
+import { useMemo, useState } from 'react'
 import './App.css'
 
+const dashboardMetrics = [
+  {
+    label: 'Quality Score',
+    value: '92%',
+    description: 'Static quality indicator for future reporting scenarios.',
+  },
+  {
+    label: 'Automated Checks',
+    value: '12',
+    description: 'Placeholder for later UI and API automation checks.',
+  },
+  {
+    label: 'Open Risks',
+    value: '3',
+    description: 'Example risk count for future test strategy exercises.',
+  },
+  {
+    label: 'Last Build',
+    value: 'Passing',
+    description: 'Static build status prepared for CI/CD integration later.',
+  },
+]
+
+const recentActivities = [
+  'Products Table Skeleton implemented',
+  'Dashboard Page Skeleton implemented',
+  'Login Page Skeleton implemented',
+]
+
+const products = [
+  {
+    name: 'QA Starter Kit',
+    category: 'Testing Tools',
+    status: 'Active',
+    owner: 'QA Team',
+    lastChecked: 'Today',
+  },
+  {
+    name: 'Bug Replay Console',
+    category: 'Debugging',
+    status: 'Draft',
+    owner: 'SDET Lab',
+    lastChecked: 'Yesterday',
+  },
+  {
+    name: 'Report Builder',
+    category: 'Reporting',
+    status: 'Review',
+    owner: 'Automation',
+    lastChecked: '2 days ago',
+  },
+  {
+    name: 'Risk Matrix',
+    category: 'Test Strategy',
+    status: 'Active',
+    owner: 'QA Team',
+    lastChecked: 'Last week',
+  },
+]
+
+const statusOptions = ['All', 'Active', 'Draft', 'Review']
+
+const plannedSections = [
+  {
+    title: 'Test Reports',
+    description: 'Prepare the area for future automation reporting and quality signals.',
+  },
+]
+
 function App() {
-  const dashboardMetrics = [
-    {
-      label: 'Quality Score',
-      value: '92%',
-      description: 'Static quality indicator for future reporting scenarios.',
-    },
-    {
-      label: 'Automated Checks',
-      value: '12',
-      description: 'Placeholder for later UI and API automation checks.',
-    },
-    {
-      label: 'Open Risks',
-      value: '3',
-      description: 'Example risk count for future test strategy exercises.',
-    },
-    {
-      label: 'Last Build',
-      value: 'Passing',
-      description: 'Static build status prepared for CI/CD integration later.',
-    },
-  ]
+  const [searchTerm, setSearchTerm] = useState('')
+  const [statusFilter, setStatusFilter] = useState('All')
 
-  const recentActivities = [
-    'Dashboard Page Skeleton implemented',
-    'Login Page Skeleton implemented',
-    'Local verification script added',
-  ]
+  const filteredProducts = useMemo(() => {
+    const normalizedSearchTerm = searchTerm.trim().toLowerCase()
 
-  const products = [
-    {
-      name: 'QA Starter Kit',
-      category: 'Testing Tools',
-      status: 'Active',
-      owner: 'QA Team',
-      lastChecked: 'Today',
-    },
-    {
-      name: 'Bug Replay Console',
-      category: 'Debugging',
-      status: 'Draft',
-      owner: 'SDET Lab',
-      lastChecked: 'Yesterday',
-    },
-    {
-      name: 'Report Builder',
-      category: 'Reporting',
-      status: 'Review',
-      owner: 'Automation',
-      lastChecked: '2 days ago',
-    },
-    {
-      name: 'Risk Matrix',
-      category: 'Test Strategy',
-      status: 'Active',
-      owner: 'QA Team',
-      lastChecked: 'Last week',
-    },
-  ]
+    return products.filter((product) => {
+      const matchesSearch =
+        product.name.toLowerCase().includes(normalizedSearchTerm) ||
+        product.category.toLowerCase().includes(normalizedSearchTerm)
 
-  const plannedSections = [
-    {
-      title: 'Test Reports',
-      description: 'Prepare the area for future automation reporting and quality signals.',
-    },
-  ]
+      const matchesStatus =
+        statusFilter === 'All' || product.status === statusFilter
+
+      return matchesSearch && matchesStatus
+    })
+  }, [searchTerm, statusFilter])
 
   return (
     <main className="app-shell">
@@ -156,10 +177,44 @@ function App() {
       <section className="products-section" aria-labelledby="products-title">
         <div className="section-header">
           <p className="section-label">Products</p>
-          <h2 id="products-title">Products Table Skeleton</h2>
+          <h2 id="products-title">Products Search and Filter</h2>
           <p>
-            A static product table prepared for future search, filter, and status
-            assertion scenarios.
+            A static product table with client-side search and status filtering
+            prepared for future Playwright scenarios.
+          </p>
+        </div>
+
+        <div className="filter-panel" aria-label="Product table filters">
+          <div className="filter-field">
+            <label htmlFor="product-search">Search products</label>
+            <input
+              id="product-search"
+              name="product-search"
+              type="search"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search by product name or category"
+            />
+          </div>
+
+          <div className="filter-field">
+            <label htmlFor="status-filter">Filter by status</label>
+            <select
+              id="status-filter"
+              name="status-filter"
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+            >
+              {statusOptions.map((status) => (
+                <option value={status} key={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <p className="results-summary" aria-live="polite">
+            Showing {filteredProducts.length} of {products.length} products
           </p>
         </div>
 
@@ -176,19 +231,27 @@ function App() {
               </tr>
             </thead>
             <tbody>
-              {products.map((product) => (
-                <tr key={product.name}>
-                  <th scope="row">{product.name}</th>
-                  <td>{product.category}</td>
-                  <td>
-                    <span className={`status-badge status-${product.status.toLowerCase()}`}>
-                      {product.status}
-                    </span>
+              {filteredProducts.length > 0 ? (
+                filteredProducts.map((product) => (
+                  <tr key={product.name}>
+                    <th scope="row">{product.name}</th>
+                    <td>{product.category}</td>
+                    <td>
+                      <span className={`status-badge status-${product.status.toLowerCase()}`}>
+                        {product.status}
+                      </span>
+                    </td>
+                    <td>{product.owner}</td>
+                    <td>{product.lastChecked}</td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td className="empty-state" colSpan={5}>
+                    No products match the current search or status filter.
                   </td>
-                  <td>{product.owner}</td>
-                  <td>{product.lastChecked}</td>
                 </tr>
-              ))}
+              )}
             </tbody>
           </table>
         </div>
