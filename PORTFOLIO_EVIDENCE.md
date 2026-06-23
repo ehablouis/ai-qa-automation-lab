@@ -273,3 +273,28 @@ What this demonstrates:
 
 Professional relevance:
 This reflects a practical QA Automation / SDET approach: start with stable smoke coverage, then evolve the framework only when the application and tests justify it.
+
+## Portfolio Evidence — Playwright Smoke Tests with Scenario Traceability
+
+Date recorded: 2026-06-23
+
+Phase:
+02 — Playwright Setup & First UI Tests
+
+Evidence:
+Added initial Playwright UI smoke tests and documented each smoke test scenario as a separate Markdown file.
+
+Implemented test cases:
+- TC-001 — App loads the main V1 sections
+- TC-002 — Products search filters matching products
+- TC-003 — Products search shows empty state when no product matches
+
+What this demonstrates:
+- Ability to set up Playwright with TypeScript
+- Ability to design smoke-level UI automation
+- Ability to separate test scenarios from automation implementation
+- Ability to link test documentation and automation code using test case IDs
+- Use of semantic locators and clear test steps
+
+Professional relevance:
+This demonstrates traceable test automation, readable test design, and portfolio-ready QA/SDET documentation.

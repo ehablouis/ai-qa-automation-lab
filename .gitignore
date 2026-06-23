@@ -26,3 +26,10 @@ dist-ssr
 # Local verification reports
 .verification/
 verification-output.txt
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

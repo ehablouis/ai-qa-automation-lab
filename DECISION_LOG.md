@@ -239,7 +239,21 @@ Rules:
 Reasoning:
 The first Playwright layer should provide smoke-level confidence without introducing framework architecture too early.
 
-Impact:
-The next implementation step is:
+## Decision — Store UI Smoke Scenarios as Separate Files
 
-Step 3.21 — Install Playwright & Add Base Config
+Date recorded: 2026-06-23
+
+Decision:
+Store each UI smoke test scenario as a separate Markdown file and link it to the Playwright automation using a shared test case ID.
+
+Location:
+`docs/test-scenarios/ui-smoke/`
+
+Reason:
+Separate scenario files improve readability, traceability, GitHub reviewability, and portfolio value.
+
+Impact:
+Each automated Playwright test should include:
+- A test case ID in the test title
+- A reference to the matching scenario file
+- `test.step` blocks that reflect the documented scenario steps
