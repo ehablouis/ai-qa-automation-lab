@@ -298,3 +298,49 @@ What this demonstrates:
 
 Professional relevance:
 This demonstrates traceable test automation, readable test design, and portfolio-ready QA/SDET documentation.
+
+## Portfolio Evidence — Phase 02 Playwright Smoke Test Layer Completed
+
+Date recorded: 2026-06-23
+
+Phase:
+02 — Playwright Setup & First UI Tests
+
+Evidence:
+Completed the first Playwright UI smoke test layer for the QA Practice Dashboard.
+
+Implemented:
+- Playwright setup with TypeScript
+- Chromium-only initial browser scope
+- Vite web server integration through Playwright config
+- npm scripts for Playwright execution
+- 3 automated UI smoke tests
+- Separate Markdown scenario files for each test case
+- Test case ID mapping between documentation and automation
+- README section explaining Playwright test coverage and execution
+
+Automated test cases:
+- TC-001 — App loads the main V1 sections
+- TC-002 — Products search filters matching products
+- TC-003 — Products search shows empty state when no product matches
+
+Validation:
+- `npm run test:e2e` passed with 3 tests
+- `npm run verify:local` passed
+- GitHub commits pushed successfully
+- Working tree clean after commit
+
+Relevant commits:
+- `f6d87e4 test: set up playwright smoke tests`
+- `208fdcd docs: document playwright smoke tests`
+
+What this demonstrates:
+- Ability to set up Playwright with TypeScript
+- Ability to design smoke-level UI automation
+- Ability to use semantic locators
+- Ability to document test scenarios separately
+- Ability to link test documentation and automation code using Test Case IDs
+- Ability to keep the first automation layer small and maintainable
+
+Professional relevance:
+This demonstrates traceable test automation, readable test design, GitHub-ready QA documentation, and practical SDET workflow discipline.
