@@ -221,3 +221,77 @@ This project is designed to support conversations around:
 - clean Git history
 - GitHub-based workflow management
 - QA/SDET ownership mindset
+
+## UI Smoke Tests with Playwright
+
+This project includes an initial Playwright smoke test layer for the QA Practice Dashboard.
+
+The goal of these tests is to verify that the core V1 UI is available and that the Products search/filter behavior works at a basic level.
+
+### Test Scope
+
+Current UI smoke test coverage:
+
+| Test Case ID | Scenario | Automation File | Scenario Documentation |
+|---|---|---|---|
+| TC-001 | App loads the main V1 sections | `tests/app.smoke.spec.ts` | `docs/test-scenarios/ui-smoke/TC-001-app-loads-main-v1-sections.md` |
+| TC-002 | Products search filters matching products | `tests/app.smoke.spec.ts` | `docs/test-scenarios/ui-smoke/TC-002-products-search-filters-matching-products.md` |
+| TC-003 | Products search shows empty state when no product matches | `tests/app.smoke.spec.ts` | `docs/test-scenarios/ui-smoke/TC-003-products-search-shows-empty-state.md` |
+
+### Test Scenario Documentation
+
+Each UI smoke test scenario is documented as a separate Markdown file under:
+
+`docs/test-scenarios/ui-smoke/`
+
+This provides traceability between:
+
+- the documented test scenario
+- the Playwright automation code
+- the test case ID used in the test title
+
+Example mapping:
+
+- Test case ID: `TC-001`
+- Playwright file: `tests/app.smoke.spec.ts`
+- Scenario file: `docs/test-scenarios/ui-smoke/TC-001-app-loads-main-v1-sections.md`
+- Playwright test title: `TC-001: App loads the main V1 sections`
+
+### Run Playwright Tests
+
+Run all Playwright UI smoke tests:
+
+`npm run test:e2e`
+
+Run tests in UI mode:
+
+`npm run test:e2e:ui`
+
+Run tests in headed browser mode:
+
+`npm run test:e2e:headed`
+
+Open the latest Playwright HTML report:
+
+`npm run test:e2e:report`
+
+### Current Playwright Scope
+
+In scope for the current phase:
+
+- Chromium smoke tests
+- Semantic locators
+- Scenario IDs
+- `test.step` blocks
+- Separate scenario documentation
+
+Out of scope for the current phase:
+
+- Page Object Model
+- CI/CD
+- Visual testing
+- API testing
+- Mock API
+- Authentication flow
+- Advanced reporting
+- Cross-browser strategy beyond Chromium
